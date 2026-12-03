@@ -1,0 +1,59 @@
+name: Integration Bug Report
+description: Report a reproducible bug in the Darkhorse Wallet provider or Instant P2P flow
+title: "[Bug] <method>: <short summary>"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check [`docs/errors-and-security.md`](../../blob/main/docs/errors-and-security.md) first to confirm the behavior is not an intentional guard (such as `NETWORK_MISMATCH`, `MULTI_DEVICE_CONFLICT`, or the 5-second `getOutputs` cooldown).
+
+        Do **not** paste seed phrases, private keys, or wallet passwords.
+  - type: input
+    id: wallet_version
+    attributes:
+      label: Darkhorse Wallet Version
+      placeholder: "1.4.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: Network
+      options:
+        - signet
+        - mainnet
+        - regtest (Local)
+    validations:
+      required: true
+  - type: input
+    id: origin
+    attributes:
+      label: Site Origin
+      placeholder: "https://example.trade"
+    validations:
+      required: true
+  - type: input
+    id: method
+    attributes:
+      label: Provider Method Called
+      placeholder: "window.darkhorse.listInstant"
+    validations:
+      required: true
+  - type: textarea
+    id: params_and_error
+    attributes:
+      label: Sanitized Input Payload & Exact Error Object
+      description: Include the exact `error.code`, `error.legacyCode`, and `error.message` (omit any private user data).
+      placeholder: |
+        Input: { offerId: "...", offer: { assetId: "rgb:...", amount: "100", priceSats: "5000" }, network: "signet" }
+        Error: { code: "...", legacyCode: 4900, message: "..." }
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Clear numbered steps, plus expected vs. actual behavior (include Signet txid if relevant).
+    validations:
+      required: true

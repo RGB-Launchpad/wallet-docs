@@ -1,0 +1,45 @@
+name: Protocol Feature Proposal
+description: Propose a general-purpose improvement to the public Darkhorse Wallet provider protocol
+title: "[Proposal] <short summary>"
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Darkhorse Wallet prioritizes self-custodial asset safety and ecosystem-wide standards over one-off site customizations.
+
+        Before opening a proposal, please read [`docs/instant-p2p.md`](../../blob/main/docs/instant-p2p.md) and [`docs/errors-and-security.md`](../../blob/main/docs/errors-and-security.md) to verify your use case cannot already be solved using the shipped provider methods and platform-side orchestration.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Ecosystem Problem Statement
+      description: Describe the concrete user or protocol problem and which classes of RGB applications are affected.
+    validations:
+      required: true
+  - type: textarea
+    id: why_platform_insufficient
+    attributes:
+      label: Why Existing APIs Cannot Solve This
+      description: Explain specifically why the shipped standard provider and Instant P2P methods (plus backend/frontend orchestration) cannot achieve this flow.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_spec
+    attributes:
+      label: Proposed Interface & Security Model
+      description: Describe the proposed method/field, what the user reviews in the approval popup, and how colored UTXOs remain protected.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundary_checks
+    attributes:
+      label: Security Boundary Confirmation
+      options:
+        - label: This proposal does NOT request raw `signPsbt` or arbitrary `SIGHASH` blind signing.
+          required: true
+        - label: This proposal does NOT request popup-free silent signing or dApp session keys.
+          required: true
+        - label: This proposal does NOT require the wallet to call a third-party marketplace API directly.
+          required: true
+        - label: I have checked `docs/errors-and-security.md` and `docs/instant-p2p.md`.
+          required: true

@@ -1,0 +1,68 @@
+name: Ecosystem Partnership Proposal
+description: Propose an ecosystem integration, joint Signet test, or partner directory listing
+title: "[Partnership] <project-name>"
+labels: ["partnership"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for broader ecosystem collaboration (dApp integrations, cross-wallet protocol alignment, joint Signet/Mainnet testing, or adding a partner folder under `partners/`).
+  - type: input
+    id: project_name
+    attributes:
+      label: Project / Team Name
+      placeholder: "Example Protocol"
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website / Public Links
+      placeholder: "https://example.org (and X / GitHub links)"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Project Category
+      options:
+        - RGB P2P Marketplace / DEX
+        - UDA / NFT Platform
+        - RGB Wallet / Cross-Wallet Interoperability
+        - DeFi / Payments / Lightning App
+        - Developer Tooling / Infrastructure
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Current Launch Stage
+      options:
+        - Live on Mainnet
+        - Live on Signet
+        - Active development (pre-Signet)
+        - Architecture / exploration
+    validations:
+      required: true
+  - type: textarea
+    id: integration_plan
+    attributes:
+      label: Integration Scope & Technical Plan
+      description: Which Darkhorse Wallet interfaces will you integrate (`window.rgb` standard provider, Instant P2P, Lightning, or cross-wallet format compatibility)?
+    validations:
+      required: true
+  - type: textarea
+    id: collaboration
+    attributes:
+      label: Desired Collaboration
+      description: Outline what you are looking for (for example, Signet joint QA, listing under `partners/`, protocol alignment, or co-marketing).
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Primary Contact
+      placeholder: "@github-handle / Telegram / X / email"
+    validations:
+      required: true

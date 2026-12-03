@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darkhorse Wallet Provider Smoke Test</title>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; background: #111318; color: #eceff4; }
+    h1 { font-size: 20px; margin-bottom: 8px; }
+    p { color: #a7b0be; font-size: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    button { padding: 8px 14px; border-radius: 8px; border: 1px solid #2f3542; background: #1c2029; color: #eceff4; cursor: pointer; font-size: 13px; }
+    button:hover { border-color: #dfff00; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    pre { background: #0a0c10; border: 1px solid #222733; border-radius: 8px; padding: 12px; font-size: 12px; overflow: auto; min-height: 180px; }
+    .status { font-size: 13px; padding: 8px 12px; border-radius: 8px; background: #191d26; border: 1px solid #2a3040; }
+  </style>
+</head>
+<body>
+  <h1>Darkhorse Wallet Provider Smoke Test</h1>
+  <p>Open over HTTPS (or localhost on Local/Regtest). If the provider is not detected yet, click the Darkhorse Wallet toolbar icon on this tab to grant site access.</p>
+
+  <div id="status" class="status">Waiting for window.darkhorse...</div>
+
+  <div class="row">
+    <button id="btnInfo" disabled>getInfo</button>
+    <button id="btnConnect" disabled>connect</button>
+    <button id="btnAccount" disabled>getAccount</button>
+    <button id="btnSign" disabled>signMessage</button>
+    <button id="btnOutputs" disabled>getOutputs (partner allowlist)</button>
+  </div>
+
+  <pre id="out">Ready.</pre>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const outEl = document.getElementById("out");
+    const buttons = ["btnInfo", "btnConnect", "btnAccount", "btnSign", "btnOutputs"].map((id) => document.getElementById(id));
+    let attached = false;
+
+    const show = (label, data) => {
+      outEl.textContent = label + "\n" + JSON.stringify(data, null, 2);
+    };
+
+    const showErr = (label, err) => {
+      outEl.textContent = label + " ERROR\n" + JSON.stringify({
+        code: err && err.code,
+        legacyCode: err && err.legacyCode,
+        message: err && err.message || String(err),
+      }, null, 2);
+    };
+
+    function bindProvider() {
+      if (attached || !window.darkhorse) return;
+      attached = true;
+      statusEl.textContent = "Detected window.darkhorse (v" + window.darkhorse.version + ")";
+      for (const b of buttons) b.disabled = false;
+
+      window.darkhorse.on("accountChanged", (p) => show("event: accountChanged", p));
+      window.darkhorse.on("networkChanged", (p) => show("event: networkChanged", p));
+      window.darkhorse.on("disconnect", (p) => show("event: disconnect", p));
+    }
+
+    window.addEventListener("rgb:announceProvider", (ev) => {
+      if (ev.detail && ev.detail.info && ev.detail.info.rdns === "fun.dhorse.wallet") bindProvider();
+    });
+    window.addEventListener("rgb:ready", bindProvider);
+    window.dispatchEvent(new CustomEvent("rgb:requestProvider"));
+    bindProvider();
+
+    document.getElementById("btnInfo").onclick = async () => {
+      try { show("getInfo", await window.darkhorse.getInfo()); } catch (e) { showErr("getInfo", e); }
+    };
+    document.getElementById("btnConnect").onclick = async () => {
+      try { show("connect", await window.darkhorse.connect()); } catch (e) { showErr("connect", e); }
+    };
+    document.getElementById("btnAccount").onclick = async () => {
+      try { show("getAccount", await window.darkhorse.getAccount()); } catch (e) { showErr("getAccount", e); }
+    };
+    document.getElementById("btnSign").onclick = async () => {
+      try {
+        const msg = "Sign in to " + location.origin + "\nNonce: " + Date.now();
+        show("signMessage", await window.darkhorse.signMessage(msg));
+      } catch (e) { showErr("signMessage", e); }
+    };
+    document.getElementById("btnOutputs").onclick = async () => {
+      try { show("getOutputs", await window.darkhorse.getOutputs()); } catch (e) { showErr("getOutputs", e); }
+    };
+  </script>
+</body>
+</html>

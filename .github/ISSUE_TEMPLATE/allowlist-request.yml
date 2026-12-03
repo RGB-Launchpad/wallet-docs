@@ -1,0 +1,74 @@
+name: Partner Domain Allowlist Request
+description: Request Instant P2P partner allowlist access for your HTTPS root domain
+title: "[Allowlist] <domain>"
+labels: ["allowlist"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Standard dApp methods (`connect`, `signMessage`, RGB receives/sends, BTC sends, Lightning) work permissionlessly on any HTTPS site and do **not** need an allowlist.
+
+        Use this form only if your platform integrates the Instant P2P methods (`listInstant`, `buyInstant`, `cancelInstant`, `getOutputs`) and meets all requirements in [`docs/allowlist-and-partnerships.md`](../../blob/main/docs/allowlist-and-partnerships.md).
+  - type: input
+    id: project_name
+    attributes:
+      label: Project / Platform Name
+      placeholder: "Example RGB Market"
+    validations:
+      required: true
+  - type: input
+    id: root_domain
+    attributes:
+      label: Dedicated HTTPS Root Domain
+      description: One root domain you fully control (covers the domain and its HTTPS subdomains). Shared hosts such as github.io, vercel.app, or pages.dev are not eligible.
+      placeholder: "example.trade"
+    validations:
+      required: true
+  - type: input
+    id: signet_url
+    attributes:
+      label: Live Signet / Staging URL
+      description: HTTPS URL under your root domain where reviewers can test the integration flow.
+      placeholder: "https://signet.example.trade"
+    validations:
+      required: true
+  - type: dropdown
+    id: target_networks
+    attributes:
+      label: Target Networks
+      options:
+        - Signet first, then Mainnet
+        - Signet only (testing)
+        - Signet and Mainnet ready
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Integration Summary
+      description: Briefly describe your marketplace flow (fungible RGB tokens, UDA/NFTs, or both) and how your backend validates listings and reconciles on-chain fills/cancellations.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Technical Contact
+      description: Public GitHub handle, X handle, or project email for review follow-ups.
+      placeholder: "@github-handle or dev@example.trade"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-Submission Requirements
+      options:
+        - label: We control DNS and HTTPS certificates for the root domain and all of its subdomains.
+          required: true
+        - label: Our frontend implements dynamic provider discovery (`rgb:announceProvider` / `rgb:ready`) without requiring a page refresh after the user grants site access.
+          required: true
+        - label: Our frontend calls `window.darkhorse` directly, passes `network` explicitly, and caches `getOutputs` to respect the 5-second cooldown.
+          required: true
+        - label: Our backend validates submitted PSBTs, signatures, confirmed unspent outpoints, payout amounts, and enforces 1 active listing per outpoint.
+          required: true
+        - label: We have read `docs/errors-and-security.md` and confirmed our integration requires no custom wallet APIs outside the shipped specification.
+          required: true
