@@ -13,11 +13,14 @@ This document explains which integrations work permissionlessly today, when a do
 
 ### Least-Privilege Injection & Third-Party Independence
 
-Darkhorse Wallet deliberately avoids `<all_urls>` blanket host permissions so ordinary browsing stays isolated from the extension. Regular dApps work permissionlessly via Chrome's `optional_host_permissions`, while reviewed ecosystem partners listed under [`partners/`](../partners/) receive built-in discovery or Instant P2P method access.
+Darkhorse Wallet deliberately avoids `<all_urls>` blanket host permissions and the broad `tabs` permission so ordinary browsing stays isolated from the extension. Regular dApps work permissionlessly via Chrome's `optional_host_permissions`. Built-in domains in `SITE.zones` are split into two least-privilege tiers:
+
+- **Ecosystem compatibility sites**: Independent Bitcoin, NFT, and RGB platforms (`bitmask.app`, `gamma.io`, `kaleidoswap.com`, `magiceden.io`, `satsea.xyz`, `unisat.io`) receive built-in provider discovery and connected-tab wallet events (`accountChanged`, `networkChanged`, `disconnect`, `transferReceived`, `transferSettled`), with no official badge and no swap-partner methods.
+- **Swap partner domains (`SWAP_PARTNERS` / `INSTANT_SWAP_PARTNERS`)**: Reviewed trading platforms listed under [`partners/`](../partners/) receive scoped swap method access and host access for offer verification.
 
 Instant P2P methods expose detailed UTXO/balance inventory (`getOutputs`) and pre-sign `SIGHASH_SINGLE | ANYONECANPAY` Bitcoin commitments (`listInstant`). Restricting these methods to reviewed HTTPS partner domains protects users against phishing clones and misconfigured third-party frontends.
 
-All domains listed in the wallet allowlist and under `partners/` are independent third-party projects. Allowlist approval grants browser injection or protocol method access only and does not imply shared ownership, endorsement, or joint operation.
+All non-`dhorse.fun` domains listed in `SITE.zones`, swap partner lists, and under `partners/` are independent third-party projects. Allowlist approval grants browser injection or protocol method access only and does not imply shared ownership, endorsement, or joint operation.
 
 ## 2. Domain Allowlist Requirements
 

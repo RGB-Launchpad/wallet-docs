@@ -32,11 +32,14 @@ Public integration specifications, TypeScript definitions, reference examples, a
 └── .github/ISSUE_TEMPLATE/           # Structured GitHub Issue forms for allowlisting, partnerships, and bugs
 ```
 
-## Partner Integrations
+## Partner Integrations & Ecosystem Compatibility
 
-Darkhorse Wallet intentionally does not request `<all_urls>` blanket host permissions. Any HTTPS website can connect via on-demand browser site access (`optional_host_permissions`). Built-in domains in `manifest.json` and `config.js` represent ecosystem partners that completed the public allowlist process for automatic `document_start` injection or Instant P2P method access.
+Darkhorse Wallet intentionally does not request `<all_urls>` blanket host permissions or the broad `tabs` permission. Any HTTPS website can connect via on-demand browser site access (`optional_host_permissions`). Built-in domains in `manifest.json` and `config.js` fall into two distinct, least-privilege categories:
 
-All domains listed under `partners/` are independent third-party applications. Inclusion in the wallet allowlist grants provider injection or protocol method access only and does not imply shared ownership, affiliation, or joint operation. Any project with a dedicated HTTPS domain and Signet deployment may apply using the [Partner Domain Allowlist Request](.github/ISSUE_TEMPLATE/allowlist-request.yml) form.
+1. **Swap Partner Domains (`SWAP_PARTNERS` / `INSTANT_SWAP_PARTNERS`)**: Reviewed third-party trading platforms (`pprgb.app`, `rgbp2p.trade`, `rgbstone.com`, `unseen.am`) granted built-in site access plus scoped swap method access for offer verification.
+2. **Ecosystem Compatibility Sites**: Independent Bitcoin, NFT, and RGB web platforms (`bitmask.app`, `gamma.io`, `kaleidoswap.com`, `magiceden.io`, `satsea.xyz`, `unisat.io`) granted built-in site access solely for automatic provider discovery and connected-tab event delivery (`accountChanged`, `networkChanged`, `disconnect`, `transferReceived`, `transferSettled`) without requesting the broad `tabs` permission — no official badge and no swap-partner methods.
+
+All non-`dhorse.fun` domains in `SITE.zones` and under `partners/` are independent third-party applications. Inclusion grants provider injection or protocol method access only and does not imply shared ownership, affiliation, or joint operation. Any project with a dedicated HTTPS domain and Signet deployment may apply using the [Partner Domain Allowlist Request](.github/ISSUE_TEMPLATE/allowlist-request.yml) form.
 
 | Partner | Authorized Domain(s) | Supported Surface | Profile |
 | --- | --- | --- | --- |
