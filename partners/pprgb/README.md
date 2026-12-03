@@ -2,11 +2,13 @@
 
 Partner-specific configuration and drop-in adapter for integrating **Darkhorse Wallet (`v1.4.0+`)** with `rgbp2p.trade` using the standard [Instant Mode P2P Protocol](../../docs/instant-p2p.md).
 
+> Independent third-party partner profile. Allowlist inclusion grants browser injection and protocol method access only and does not imply shared ownership or joint operation.
+
 ## 1. Authorized Domains & Injection Behavior
 
 | Origin | Supported Interfaces | Injection Mode |
 | --- | --- | --- |
-| `https://rgbp2p.trade` (and HTTPS subdomains) | Standard provider + Instant P2P (`listInstant`, `buyInstant`, `cancelInstant`, `getOutputs`) | First visit: user clicks the Darkhorse Wallet toolbar icon to enable site access (hot-injects live with no page reload). Subsequent visits: auto-injects at `document_start`. |
+| `https://rgbp2p.trade` (and HTTPS subdomains) | Standard provider + Instant P2P (`listInstant`, `buyInstant`, `cancelInstant`, `getOutputs`) | Built-in auto-injection at `document_start` (`v1.4.2+`; `v1.4.0` to `v1.4.1` used a one-time toolbar site-access grant). |
 | `https://*.pprgb.app` | Standard provider + Instant P2P + 4-step P2P swaps | Auto-injects on page load. |
 
 ## 2. Protocol Alignment Summary

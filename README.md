@@ -25,9 +25,25 @@ Public integration specifications, TypeScript definitions, reference examples, a
 │   ├── basic-connect.html            # Standalone browser smoke-test page (no build step)
 │   └── instant-p2p-adapter.ts        # Reference TypeScript adapter for Instant P2P frontends
 ├── partners/
-│   └── pprgb/                        # Partner-specific profile, verified domains, and drop-in adapter
+│   ├── pprgb/                        # PPRGB (rgbp2p.trade / pprgb.app) profile and drop-in adapter
+│   ├── rgbstone/                     # RGBStone (rgbstone.com) partner integration profile
+│   ├── satsea/                       # SatSea (satsea.xyz) partner integration profile
+│   └── unseen/                       # UNSEEN (unseen.am) partner integration profile
 └── .github/ISSUE_TEMPLATE/           # Structured GitHub Issue forms for allowlisting, partnerships, and bugs
 ```
+
+## Partner Integrations
+
+Darkhorse Wallet intentionally does not request `<all_urls>` blanket host permissions. Any HTTPS website can connect via on-demand browser site access (`optional_host_permissions`). Built-in domains in `manifest.json` and `config.js` represent ecosystem partners that completed the public allowlist process for automatic `document_start` injection or Instant P2P method access.
+
+All domains listed under `partners/` are independent third-party applications. Inclusion in the wallet allowlist grants provider injection or protocol method access only and does not imply shared ownership, affiliation, or joint operation. Any project with a dedicated HTTPS domain and Signet deployment may apply using the [Partner Domain Allowlist Request](.github/ISSUE_TEMPLATE/allowlist-request.yml) form.
+
+| Partner | Authorized Domain(s) | Supported Surface | Profile |
+| --- | --- | --- | --- |
+| **PPRGB** | `https://*.rgbp2p.trade`, `https://*.pprgb.app` | Standard provider, Instant P2P (`rgbp2p.trade` / `pprgb.app`), 4-step P2P swaps (`pprgb.app`) | [`partners/pprgb/`](partners/pprgb/README.md) |
+| **RGBStone** | `https://*.rgbstone.com` | Standard provider, Instant P2P, 4-step P2P swaps | [`partners/rgbstone/`](partners/rgbstone/README.md) |
+| **SatSea** | `https://*.satsea.xyz` | Standard provider (RGB/UDA assets, BIP-322 auth, Bitcoin, Lightning) | [`partners/satsea/`](partners/satsea/README.md) |
+| **UNSEEN** | `https://*.unseen.am` | Standard provider, Instant P2P, 4-step P2P swaps | [`partners/unseen/`](partners/unseen/README.md) |
 
 ## Quick Start
 

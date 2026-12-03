@@ -6,13 +6,18 @@ This document explains which integrations work permissionlessly today, when a do
 
 | Integration Scope | Allowlist Needed? | How Users Connect |
 | --- | --- | --- |
-| Standard dApp (`connect`, `signMessage`, `blindReceive`, `witnessReceive`, `sendAsset`, `sendBitcoin`, Lightning) | **No** | Works on any HTTPS origin once the user clicks the Darkhorse Wallet toolbar icon on that tab |
+| Standard dApp (`connect`, `signMessage`, `blindReceive`, `witnessReceive`, `sendAsset`, `sendBitcoin`, Lightning) | **No** | Works on any HTTPS origin once the user enables site access from the Darkhorse Wallet toolbar icon |
 | Local development (`http://localhost`, `http://127.0.0.1`) | **No** | Works automatically when Darkhorse Wallet is switched to `Local` (Regtest) |
+| Built-in auto-injection (`document_start` discovery without manual site enable) | **Yes** | Requires an approved HTTPS partner domain listed in `manifest.json` / `config.js` |
 | Instant Mode P2P (`listInstant`, `buyInstant`, `cancelInstant`, `getOutputs`) | **Yes** | Requires an approved HTTPS root domain on the Instant P2P partner list |
 
-### Why Instant P2P Requires Domain Review
+### Least-Privilege Injection & Third-Party Independence
 
-Instant P2P methods expose detailed UTXO/balance inventory (`getOutputs`) and pre-sign `SIGHASH_SINGLE | ANYONECANPAY` Bitcoin commitments (`listInstant`). Restricting these methods to reviewed HTTPS partner domains protects users against phishing clones and misconfigured third-party frontends, without adding blanket Chrome store permissions.
+Darkhorse Wallet deliberately avoids `<all_urls>` blanket host permissions so ordinary browsing stays isolated from the extension. Regular dApps work permissionlessly via Chrome's `optional_host_permissions`, while reviewed ecosystem partners listed under [`partners/`](../partners/) receive built-in discovery or Instant P2P method access.
+
+Instant P2P methods expose detailed UTXO/balance inventory (`getOutputs`) and pre-sign `SIGHASH_SINGLE | ANYONECANPAY` Bitcoin commitments (`listInstant`). Restricting these methods to reviewed HTTPS partner domains protects users against phishing clones and misconfigured third-party frontends.
+
+All domains listed in the wallet allowlist and under `partners/` are independent third-party projects. Allowlist approval grants browser injection or protocol method access only and does not imply shared ownership, endorsement, or joint operation.
 
 ## 2. Domain Allowlist Requirements
 
@@ -39,9 +44,9 @@ Use the structured forms on the repository's **Issues** tab:
 ### Review & Rollout Lifecycle
 
 1. Maintainers review the submitted domain and integration checklist in the issue thread.
-2. Once approved, the root domain is added to the Instant P2P partner list in the next scheduled Darkhorse Wallet release.
-3. Because Instant P2P allowlisting uses optional host permissions rather than static manifest host permissions, existing wallet users upgrade seamlessly without being disabled by Chrome.
-4. Once your integration passes the [Signet Testing Guide](signet-testing.md), you may open a pull request adding a concise partner folder under `partners/<your-project>/` (containing a `README.md` and frontend adapter).
+2. Once approved, the root domain is added to the partner allowlist in the next scheduled Darkhorse Wallet release.
+3. Projects may choose dynamic site access (no manifest permission change) or request built-in `document_start` injection in `manifest.json` once Signet verification is complete.
+4. Once your integration passes the [Signet Testing Guide](signet-testing.md), you may open a pull request adding a concise partner folder under `partners/<your-project>/` (containing a `README.md` and optional frontend adapter).
 
 ## 4. Maintenance & Revocation
 
