@@ -15,17 +15,16 @@ Public integration specifications, TypeScript definitions, reference examples, a
 .
 ├── docs/
 │   ├── provider-api.md               # Standard provider discovery, auth, transfers, and Lightning
-│   ├── instant-p2p.md                # Instant Mode P2P protocol and marketplace architecture blueprint
+│   ├── instant-p2p.md                # Instant Mode P2P protocol and integration guide
 │   ├── errors-and-security.md        # Error codes, multi-device conflict handling, and security boundaries
 │   ├── allowlist-and-partnerships.md # Domain allowlist criteria and ecosystem partnership process
 │   └── signet-testing.md             # Signet setup and end-to-end acceptance checklist
 ├── types/
 │   └── darkhorse-wallet.d.ts         # Zero-dependency TypeScript declarations (copy directly into your project)
 ├── examples/
-│   ├── basic-connect.html            # Standalone browser smoke-test page (no build step)
-│   └── instant-p2p-adapter.ts        # Reference TypeScript adapter for Instant P2P frontends
+│   └── basic-connect.html            # Standalone browser smoke-test page (no build step)
 ├── partners/
-│   ├── pprgb/                        # PPRGB (rgbp2p.trade / pprgb.app) profile and drop-in adapter
+│   ├── pprgb/                        # PPRGB (rgbp2p.trade / pprgb.app) partner integration profile
 │   ├── rgbstone/                     # RGBStone (rgbstone.com) partner integration profile
 │   ├── satsea/                       # SatSea (satsea.xyz) partner integration profile
 │   └── unseen/                       # UNSEEN (unseen.am) partner integration profile

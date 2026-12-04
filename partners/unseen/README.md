@@ -14,7 +14,7 @@ Partner profile for integrating **Darkhorse Wallet** with `unseen.am` and its HT
 
 - **Provider discovery**: Listen for `rgb:announceProvider` and `rgb:ready` or access `window.darkhorse` / `window.rgb` after page load. See [Provider API](../../docs/provider-api.md).
 - **Account connection & authentication**: Call `connect()` before session actions and use `signMessage({ message })` for BIP-322 wallet verification.
-- **Instant P2P support**: If using pre-signed atomic listings on `unseen.am`, call `window.darkhorse.listInstant`, `buyInstant`, `cancelInstant`, and `getOutputs` per [Instant Mode P2P Protocol](../../docs/instant-p2p.md) with [`../../types/darkhorse-wallet.d.ts`](../../types/darkhorse-wallet.d.ts) and [`../../examples/instant-p2p-adapter.ts`](../../examples/instant-p2p-adapter.ts).
+- **Instant P2P support**: If using pre-signed atomic listings on `unseen.am`, call `window.darkhorse.listInstant`, `buyInstant`, `cancelInstant`, and `getOutputs` per [Instant Mode P2P Protocol](../../docs/instant-p2p.md) with [`../../types/darkhorse-wallet.d.ts`](../../types/darkhorse-wallet.d.ts).
 - **Error handling**: Check `error.code === "USER_REJECTED" || error.legacyCode === 4001` for user cancellations and handle `MULTI_DEVICE_CONFLICT` per [Error Codes & Security Boundaries](../../docs/errors-and-security.md).
 
 ## 3. Signet Verification

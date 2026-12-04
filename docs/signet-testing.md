@@ -29,7 +29,7 @@ Complete all 10 checks on Signet before moving to Mainnet:
    - Confirm `getOutputs` shows the listed UTXO with `state: "listed"` and same-origin `listing` metadata.
    - Re-calling `listInstant` with identical `offerId` and `offer` returns the exact same listing payload.
    - Re-calling `listInstant` with the same `offerId` and a modified price is rejected.
-7. **Buyer instant purchase**: From the Buyer wallet, call `buyInstant` (with `listing: { psbt, consignment, templateTxid }`). Verify `{ txid }` returns after one approval popup, Buyer receives the RGB asset after 1 confirmation, Seller receives `priceSats + sellerUtxoSats`, and backend chain-watcher marks the order `FILLED`.
+7. **Buyer instant purchase**: From the Buyer wallet, call `buyInstant` (with `listing: { psbt, consignment, templateTxid }`). Verify `{ txid }` returns after one approval popup, Buyer receives the RGB asset after 1 confirmation, Seller receives `priceSats + sellerUtxoSats`, and your backend records the order as filled.
 8. **Self-buy refusal**: Attempt `buyInstant` from the Seller wallet on its own listing and verify rejection with zero BTC spent.
 9. **Local cancel (`moving`)**: Start a split listing (`stage: "moving"`) and call `cancelInstant` before pre-signing. Verify zero-fee `{ offerId, stage: "cancelled", txid: null }`.
-10. **On-chain cancel (`ready`)**: Call `cancelInstant` on an active `OPEN` listing (passing `sellerOutpoint`). Verify `{ offerId, stage: "cancelling", txid }`, confirm Seller's tokens return to `free` after 1 confirmation, backend marks `CANCELLED`, and the old PSBT can no longer be bought.
+10. **On-chain cancel (`ready`)**: Call `cancelInstant` on an active listing (passing `sellerOutpoint`). Verify `{ offerId, stage: "cancelling", txid }`, confirm Seller's tokens return to `free` after 1 confirmation, your backend records the order as cancelled, and the old PSBT can no longer be bought.

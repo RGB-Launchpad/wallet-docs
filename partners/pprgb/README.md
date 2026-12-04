@@ -1,6 +1,6 @@
 # PPRGB (`rgbp2p.trade`) Integration Profile
 
-Partner-specific configuration and drop-in adapter for integrating **Darkhorse Wallet (`v1.4.0+`)** with `rgbp2p.trade` using the standard [Instant Mode P2P Protocol](../../docs/instant-p2p.md).
+Partner-specific integration profile for **Darkhorse Wallet (`v1.4.0+`)** with `rgbp2p.trade` using the standard [Instant Mode P2P Protocol](../../docs/instant-p2p.md).
 
 > Independent third-party partner profile. Allowlist inclusion grants browser injection and protocol method access only and does not imply shared ownership or joint operation.
 
@@ -20,7 +20,7 @@ Partner-specific configuration and drop-in adapter for integrating **Darkhorse W
 - **`cancelInstant`**: Zero-fee local cancel while `moving` (`stage: "cancelled", txid: null`); on-chain self-spend while `ready` (`stage: "cancelling", txid`). Always pass stored `sellerOutpoint` for restored-wallet fallback.
 - **Error compatibility**: Rejections include both `error.code` and `error.legacyCode`. Check `error.code === "USER_REJECTED" || error.legacyCode === 4001` for user cancellations, and handle `MULTI_DEVICE_CONFLICT` per [Error Codes & Security Boundaries](../../docs/errors-and-security.md).
 
-## 3. Drop-In Adapter & Signet Verification
+## 3. Signet Verification
 
-- Copy [`adapter.ts`](adapter.ts) (or import [`../../examples/instant-p2p-adapter.ts`](../../examples/instant-p2p-adapter.ts) and [`../../types/darkhorse-wallet.d.ts`](../../types/darkhorse-wallet.d.ts)) directly into the `rgbp2p.trade` frontend.
+- Implement the frontend directly against the protocol summary above and [`docs/instant-p2p.md`](../../docs/instant-p2p.md), using [`../../types/darkhorse-wallet.d.ts`](../../types/darkhorse-wallet.d.ts) for method signatures.
 - Run the 10-step Signet QA checklist in [Signet Testing & Acceptance Guide](../../docs/signet-testing.md) after updating to Darkhorse Wallet `v1.4.0+`.

@@ -14,7 +14,7 @@ Partner profile for integrating **Darkhorse Wallet** with `rgbstone.com` and its
 
 - **Provider discovery**: Listen for `rgb:announceProvider` and `rgb:ready` or read `window.darkhorse` / `window.rgb` directly after page load. See [Provider API](../../docs/provider-api.md).
 - **Account connection & authentication**: Call `connect()` before reading addresses or requesting transfers, and use `signMessage({ message })` for BIP-322 session authentication.
-- **Instant P2P support**: If enabling pre-signed atomic listings on `rgbstone.com`, call `window.darkhorse.listInstant`, `buyInstant`, `cancelInstant`, and `getOutputs` per [Instant Mode P2P Protocol](../../docs/instant-p2p.md) and reuse [`../../types/darkhorse-wallet.d.ts`](../../types/darkhorse-wallet.d.ts) and [`../../examples/instant-p2p-adapter.ts`](../../examples/instant-p2p-adapter.ts).
+- **Instant P2P support**: If enabling pre-signed atomic listings on `rgbstone.com`, call `window.darkhorse.listInstant`, `buyInstant`, `cancelInstant`, and `getOutputs` per [Instant Mode P2P Protocol](../../docs/instant-p2p.md) and reuse [`../../types/darkhorse-wallet.d.ts`](../../types/darkhorse-wallet.d.ts).
 - **Error handling**: Check `error.code === "USER_REJECTED" || error.legacyCode === 4001` for user cancellations and handle `MULTI_DEVICE_CONFLICT` per [Error Codes & Security Boundaries](../../docs/errors-and-security.md).
 
 ## 3. Signet Verification
